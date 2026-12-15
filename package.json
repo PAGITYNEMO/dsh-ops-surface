@@ -1,0 +1,60 @@
+{
+  "name": "dsh-ops-surface",
+  "version": "2.3.0",
+  "type": "module",
+  "description": "Reshaped DSH file surface: 464 wire tokens, just-in-time constraints, continuation by derivation.",
+  "license": "MIT",
+  "author": "PAGITYNEMO",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PAGITYNEMO/dsh-ops-surface.git"
+  },
+  "homepage": "https://github.com/PAGITYNEMO/dsh-ops-surface#readme",
+  "bugs": {
+    "url": "https://github.com/PAGITYNEMO/dsh-ops-surface/issues"
+  },
+  "icon": "./icon.svg",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./contract": "./lib/contract.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/**/*.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "LICENSE",
+    "THIRD-PARTY-NOTICES.md"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.2"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "4.0.4",
+    "@deepseek-ai/dsh-system-prompt": "0.2.0-rc.2",
+    "@deepseek-ai/dsh-tools": "0.2.0-rc.2",
+    "@deepseek-ai/dsh-subprocess-local": "0.2.0-rc.2",
+    "@deepseek-ai/dsh-sandbox-local": "0.2.0-rc.2",
+    "@deepseek-ai/dsh-fs-local": "0.2.0-rc.2",
+    "@deepseek-ai/dsh-tool-fs": "0.2.0-rc.2",
+    "@deepseek-ai/dsh-tool-fs-search": "0.2.0-rc.2",
+    "js-tiktoken": "1.0.21",
+    "typescript": "6.0.3"
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "test": "node test/run.mjs",
+    "budget": "node test/budget.mjs",
+    "friction": "node test/friction.mjs",
+    "gate": "node test/run.mjs && node test/friction.mjs && node test/budget.mjs"
+  }
+}

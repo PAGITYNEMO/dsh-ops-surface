@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "File Surface (dsh-ops-surface)",
+    "description": "Five file tools with a 464-token wire cost, where constraints appear only when a call violates them. Replaces the dsh-ops file component."
+  }
+}

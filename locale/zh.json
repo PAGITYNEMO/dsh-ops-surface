@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "文件工具面（dsh-ops-surface）",
+    "description": "五个文件工具，线上 464 tokens，约束只在被违反时出现；替换 dsh-ops 的 file 组件。"
+  }
+}

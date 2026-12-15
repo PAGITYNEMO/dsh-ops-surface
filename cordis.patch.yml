@@ -1,0 +1,25 @@
+# dsh-ops-surface: a replacement for the model-facing file surface.
+#
+# dsh-ops/file registers ops_glob and ops_grep, which this surface also
+# provides, so the two components cannot both be live: the second registration
+# of a name fails. This layer therefore turns the old file component off and
+# mounts the replacement in the same step.
+#
+# The row below is the switch: Settings -> Plugins (or the sidebar Plugins page)
+# lists this bundle and its one row. Turning the row off and turning
+# `dsh-ops-file` back on restores the previous surface; the config restated here
+# is dsh-ops 0.3.0's own, so the old component comes back with its settings.
+
+- id: dsh-ops-file
+  disabled: true
+  config:
+    promptPolicy: true
+    enableShellTools: false
+    required: false
+    toolCallTimeoutMs: 300000
+
+- insert:
+    - id: dsh-ops-surface
+      name: dsh-ops-surface
+      config:
+        hideOfficial: true
