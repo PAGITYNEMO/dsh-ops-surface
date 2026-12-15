@@ -1,4 +1,4 @@
-# dsh-ops-surface 2.3.0
+# dsh-ops-surface 2.3.1
 
 A reshaped, model-facing file surface for DSH: five tools, **464 wire tokens**,
 **no system-prompt section**, arguments that accept the shape a model already
@@ -20,10 +20,11 @@ From GitHub, in DSH open **Plugins → Add plugin**, enter
 checkout folder with the same dialog, or ask DSH to run
 `plugin_manager action=install_bundle target="<absolute-checkout-path>"`.
 
-The bundle disables the legacy `dsh-ops-file` row, hides the official
-read/write/edit/glob/grep tools as configured by its patch, and registers the
-five `ops_*` tools below. See [`REFACTOR.zh.md`](./REFACTOR.zh.md) for the
-design rationale and upstream attribution in
+The bundle mounts the five `ops_*` tools below; its default `hideOfficial`
+configuration hides the official read/write/edit/glob/grep tools. If the legacy
+upstream `dsh-ops` file layer is active in the same profile, disable that row
+first because both provide `ops_glob` and `ops_grep`. See
+[`REFACTOR.zh.md`](./REFACTOR.zh.md) for the design rationale and upstream attribution in
 [`THIRD-PARTY-NOTICES.md`](./THIRD-PARTY-NOTICES.md).
 
 ## 2.3.0 fidelity and fence update
@@ -61,6 +62,16 @@ found in the 2.2 audit:
 Known boundary: `ops_grep` still uses JavaScript `RegExp` on the calling
 thread, so a deliberately catastrophic regex can block; there is no regex
 timeout in this release.
+
+## 2.3.1 open-source packaging
+
+- Removed the hard-coded `dsh-ops-file` override from the default patch. A fresh
+  profile without the legacy upstream bundle now installs without a
+  `patch: entry "dsh-ops-file" not found` warning. If you are intentionally
+  upgrading a profile where upstream `dsh-ops`'s file component is enabled,
+  disable that row before enabling this bundle: both register `ops_glob` and
+  `ops_grep`.
+- Added package metadata, MIT licensing and upstream attribution.
 
 ## 2.2.0 security update
 

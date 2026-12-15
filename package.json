@@ -1,6 +1,6 @@
 {
   "name": "dsh-ops-surface",
-  "version": "2.3.0",
+  "version": "2.3.1",
   "type": "module",
   "description": "Reshaped DSH file surface: 464 wire tokens, just-in-time constraints, continuation by derivation.",
   "license": "MIT",
